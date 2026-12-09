@@ -11,7 +11,7 @@
     --grey500:#8B95A1;--grey600:#6B7684;--grey700:#4E5968;--grey800:#333D4B;--grey900:#191F28;
     --blue50:#E8F3FF;--blue500:#3182F6;--blue600:#1B64DA;--red50:#FDEDEE;--red500:#F04452;
     --green50:#E6F6EF;--green500:#03B26C;
-    --t-okr:#3182F6;--t-ktlo:#F59F00;--t-ops:#12B886;--t-etc:#868E96;
+    --t-okr:#3182F6;--t-ktlo:#F59F00;--t-etc:#868E96;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{-webkit-font-smoothing:antialiased}
@@ -68,7 +68,7 @@
   .sc-sum{font-size:14.5px;font-weight:600;color:var(--grey800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sc-keys{display:flex;align-items:center;gap:6px;margin-top:5px}
   .scf{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
-  .scf.mis{background:#FFF4E6;color:#E8590C} .scf.over{background:var(--red50);color:var(--red500)} .scf.eta{background:#F3F0FF;color:#7048E8} .scf.hc{background:#E6FCF5;color:#087F5B}
+  .scf.mis{background:#FFF4E6;color:#E8590C} .scf.over{background:var(--red50);color:var(--red500)} .scf.eta{background:#F3F0FF;color:#7048E8} .scf.hc{background:#E6FCF5;color:#087F5B} .scf.diff{background:#E7F5FF;color:#1971C2}
   .sc-pair{display:flex;gap:12px;flex:none}
   .sc-cell{width:162px;display:flex;align-items:center;gap:6px}
   .sc-lb{font-size:11px;font-weight:800;color:var(--grey400)}
@@ -77,6 +77,37 @@
   .sc-assn{width:62px;flex:none;font-size:13px;color:var(--grey600);white-space:nowrap;overflow:hidden}
   .sc-due{width:98px;flex:none;font-size:12.5px;font-weight:600;color:var(--grey600);text-align:right}
   .sc-due.over{color:var(--red500);font-weight:700}
+
+  /* Weekly 공유사항 widget */
+  #weeklysec{margin:10px 0 4px}
+  .wk-row{border-top:1px solid var(--grey100)}
+  .wk-head{display:flex;align-items:center;gap:14px;padding:11px 16px;cursor:pointer}
+  .wk-head:hover{background:var(--grey50)}
+  .wk-chev{width:14px;flex:none;text-align:center;color:var(--grey400);font-size:10px;transition:transform .18s}
+  .wk-row.open .wk-chev{transform:rotate(90deg)}
+  .wk-sum{flex:1;min-width:80px;font-size:14.5px;font-weight:600;color:var(--grey800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wk-health{width:74px;flex:none;text-align:center}
+  .hbadge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--grey100);color:var(--grey600)}
+  .hbadge .hdot{width:7px;height:7px;border-radius:50%;background:var(--grey400)}
+  .hbadge.g{background:var(--green50);color:var(--green500)} .hbadge.g .hdot{background:var(--green500)}
+  .hbadge.y{background:#FFF8E1;color:#E8A000} .hbadge.y .hdot{background:#F5C518}
+  .hbadge.r{background:var(--red50);color:var(--red500)} .hbadge.r .hdot{background:var(--red500)}
+  .wk-body{display:none;padding:4px 16px 14px 44px}
+  .wk-row.open .wk-body{display:block}
+  .wk-ta{width:100%;min-height:88px;border:1.5px solid var(--grey200);border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;color:var(--grey800);resize:vertical;background:var(--grey50)}
+  .wk-ta:focus{outline:none;border-color:var(--blue500);background:#fff}
+  .wk-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+  .wk-save{height:34px;padding:0 16px;border-radius:9px;background:var(--blue500);color:#fff;font-size:13px;font-weight:600}
+  .wk-save:hover{background:var(--blue600)} .wk-save:disabled{opacity:.5;pointer-events:none}
+  .wk-hint{font-size:12px;color:var(--grey400);margin-top:6px}
+
+  /* Sprint widget */
+  #sprintsec{margin:10px 0 4px}
+  .sp-meta{font-size:12.5px;font-weight:600;color:var(--grey500)}
+  .sc-cnt.blue{color:var(--blue600)}
+  .sp-pt{width:44px;flex:none;font-size:13px;font-weight:700;color:var(--grey700);text-align:right}
+  .sp-pt small{font-size:10.5px;font-weight:600;color:var(--grey400);margin-left:2px}
+  .sp-st{width:134px;flex:none}
 
   /* list */
   .list-header{display:flex;align-items:baseline;padding:24px 10px 10px}
@@ -118,6 +149,7 @@
   .crow .tree{color:var(--grey300);font-size:12px;flex:none}
   .crow .ct{flex:1;min-width:40px;font-size:14px;font-weight:500;color:var(--grey800);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .crow .ct .ty{font-size:11px;font-weight:600;color:var(--grey400);margin-left:6px}
+  .wflag{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;flex:none;border-radius:50%;background:var(--red500);color:#fff;font-size:11px;font-weight:800;line-height:1;cursor:default;box-shadow:0 0 0 3px var(--red50)}
   .empty{padding:52px;text-align:center;color:var(--grey400);font-size:14px;background:#fff;border-radius:16px}
 
   /* timeline (요약과 리스트 사이 고정) */
@@ -169,7 +201,7 @@
 <div class="top">
   <div class="top-line">
     <div><h1>Partner Platform</h1>
-      <div class="desc">OKR · KTLO · 운영효율화 리소스 트래커 — 데이터 기준 <b id="updated"></b> <span id="mode" style="font-size:12px;color:var(--grey400)"></span></div>
+      <div class="desc">OKR · KTLO 리소스 트래커 — 데이터 기준 <b id="updated"></b> <span id="mode" style="font-size:12px;color:var(--grey400)"></span></div>
     </div>
     <div style="display:flex;gap:8px;flex:none">
       <button class="sync-btn" id="syncBtn" onclick="doSync()">동기화</button>
@@ -189,11 +221,14 @@
 
 <div id="synccheck"></div>
 
+<div id="weeklysec"></div>
+
+<div id="sprintsec"></div>
+
 <div class="tabs" id="tabs">
   <button data-t="all" class="on">전체</button>
   <button data-t="okr">OKR<span class="count" id="c-okr"></span></button>
   <button data-t="ktlo">KTLO<span class="count" id="c-ktlo"></span></button>
-  <button data-t="ops">운영효율화<span class="count" id="c-ops"></span></button>
   <button data-t="etc">기타<span class="count" id="c-etc"></span></button>
 </div>
 
@@ -230,8 +265,8 @@
 <div id="toast"></div>
 
 <script>
-const TRACKS={okr:"OKR",ktlo:"KTLO",ops:"운영효율화",etc:"기타 · 백로그"};
-const TCOLOR={okr:"var(--t-okr)",ktlo:"var(--t-ktlo)",ops:"var(--t-ops)",etc:"var(--t-etc)"};
+const TRACKS={okr:"OKR",ktlo:"KTLO",etc:"기타 · 백로그"};
+const TCOLOR={okr:"var(--t-okr)",ktlo:"var(--t-ktlo)",etc:"var(--t-etc)"};
 const DAY=864e5, PXD=13;
 let DATA=null,CONF=null,cur="all",curPerson=null,ORDER={},drag=null,READONLY=false;
 const openSet=new Set(); let dlgParent=null,dateKey=null;
@@ -272,11 +307,95 @@ function renderStats(){
   document.getElementById("stats").innerHTML=`
     <div class="stat" data-t="okr"><div class="lbl">OKR 과제</div><div class="num">${c("okr")}<small>건</small></div></div>
     <div class="stat" data-t="ktlo"><div class="lbl">KTLO</div><div class="num">${c("ktlo")}<small>건</small></div></div>
-    <div class="stat" data-t="ops"><div class="lbl">운영효율화</div><div class="num">${c("ops")}<small>건</small></div></div>
     <div class="stat signal"><div class="lbl">시그널</div><div class="num">${p}<small>진행중</small> · ${n}<small>미지정</small></div></div>`;
   document.querySelectorAll(".stat[data-t]").forEach(s=>s.onclick=()=>document.querySelector(`#tabs button[data-t="${s.dataset.t}"]`).click());
 }
-function render(){ renderPFilter(); renderTimeline(); renderSyncCheck(); renderList(); }
+function render(){ renderPFilter(); renderTimeline(); renderSyncCheck(); renderWeekly(); renderSprint(); renderList(); }
+
+/* ── Weekly 공유사항 미입력 (진행중 TM · 우리 팀 담당) ── */
+function healthBadge(h){
+  const c=/green/i.test(h||"")?"g":/yellow/i.test(h||"")?"y":/red/i.test(h||"")?"r":"";
+  return `<span class="hbadge ${c}"><span class="hdot"></span>${esc(h||"미입력")}</span>`;
+}
+function renderWeekly(){
+  const el=document.getElementById("weeklysec");
+  const rows=(DATA.weekly||[]).filter(w=>!curPerson || (curPerson==="__none__" ? !w.assignee : w.assignee===curPerson));
+  if(!rows.length){ el.innerHTML=""; return; }
+  const colhead=`<div class="sc-colhead" style="padding-left:44px">
+    <div class="sc-left">티켓 · 과제 (클릭해서 Weekly 입력)</div>
+    <span class="sc-assn">담당자</span>
+    <span class="wk-health">Health</span>
+    <span class="sc-due">마감일</span>
+  </div>`;
+  const body=rows.map(w=>`<div class="wk-row" data-key="${w.key}">
+    <div class="wk-head" onclick="this.parentElement.classList.toggle('open')">
+      <span class="wk-chev">▶</span>
+      <a class="kb tm" target="_blank" onclick="event.stopPropagation()" href="${link(w.key)}">${esc(w.key)}</a>
+      <span class="wk-sum" title="${esc(w.summary)}">${esc(w.summary)}</span>
+      <span class="sc-assn">${esc(w.assignee||"—")}</span>
+      <span class="wk-health">${healthBadge(w.health)}</span>
+      <span class="sc-due">${w.due||"—"}</span>
+    </div>
+    <div class="wk-body">
+      ${READONLY
+        ? `<div class="wk-hint">보기 전용 링크에서는 입력할 수 없어요 — Jira에서 직접 입력해 주세요.</div>`
+        : `<textarea class="wk-ta" placeholder="이번 주 공유사항을 입력하세요 (저장 시 TM 티켓의 'Weekly 공유사항' 필드에 반영됩니다)"></textarea>
+      <div class="wk-actions"><button class="wk-save" onclick="saveWeekly(this,'${w.key}')">저장</button></div>`}
+    </div>
+  </div>`).join("");
+  el.innerHTML=`<div class="sc-card">
+    <div class="sc-head"><h2>Weekly 공유사항 미입력</h2><span class="sp-meta">진행중 TM · 우리 팀 담당</span><span class="sc-cnt">${rows.length}건</span></div>
+    ${colhead}${body}</div>`;
+}
+async function saveWeekly(btn,key){
+  const ta=btn.closest(".wk-body").querySelector(".wk-ta");
+  const text=(ta.value||"").trim();
+  if(!text){ toast("입력 내용이 비어 있어요",true); return; }
+  btn.disabled=true; btn.textContent="저장 중…";
+  try{
+    const r=await fetch("/api/weekly",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key,text})});
+    const d=await r.json(); if(d.error) throw new Error(d.error);
+    DATA.weekly=(DATA.weekly||[]).filter(w=>w.key!==key);
+    renderWeekly(); toast(`${key} Weekly 공유사항 저장 완료`);
+  }catch(e){ toast("저장 실패: "+e.message,true); btn.disabled=false; btn.textContent="저장"; }
+}
+
+/* ── 스프린트 진행 티켓 (보드 11162 활성 스프린트) ── */
+function renderSprint(){
+  const el=document.getElementById("sprintsec");
+  const sp=DATA.sprint;
+  if(!sp || !(sp.items||[]).length){ el.innerHTML=""; return; }
+  const rows=sp.items.filter(matchPerson);
+  const period=(sp.start&&sp.end)?`${sp.start} ~ ${sp.end}`:"";
+  const head=`<div class="sc-head"><h2>스프린트 진행 티켓</h2>
+    <span class="sp-meta">${esc(sp.name||"")}${period?` · ${period}`:""}</span>
+    <span class="sc-cnt blue">${rows.length?rows.length+"건":""}</span></div>`;
+  let body;
+  if(!rows.length){
+    body=`<div class="sc-empty">해당 담당자의 스프린트 티켓이 없어요</div>`;
+  }else{
+    const colhead=`<div class="sc-colhead">
+      <div class="sc-left">티켓 · 과제</div>
+      <span class="sc-assn">담당자</span>
+      <div class="sp-st">상태</div>
+      <span class="sc-due">마감일</span>
+      <span class="sp-pt">SP</span>
+    </div>`;
+    body=colhead+rows.map(i=>`<div class="sc-row">
+      <div class="sc-left">
+        <div class="sc-sum" title="${esc(i.summary)}">${esc(i.summary)}</div>
+        <div class="sc-keys">
+          <a class="kb" target="_blank" href="${link(i.key)}">${esc(i.key)}</a>
+        </div>
+      </div>
+      <span class="sc-assn">${esc(i.assignee||"미지정")}</span>
+      <div class="sp-st">${stSel(i.key,i.status,i.statusCat)}</div>
+      <span class="sc-due">${i.due||"—"}</span>
+      <span class="sp-pt">${i.sp!=null?`${i.sp}<small>pt</small>`:"—"}</span>
+    </div>`).join("");
+  }
+  el.innerHTML=`<div class="sc-card">${head}${body}</div>`;
+}
 
 /* ── 티켓 Sync Check (TM ↔ Epic 상태 불일치 · 기한초과 미착수) ── */
 function renderSyncCheck(){
@@ -285,14 +404,21 @@ function renderSyncCheck(){
   const rows=[];
   for(const i of DATA.items){
     if(!i.tm || !matchPerson(i)) continue;
-    const mismatch = i.tmStatusCat && i.statusCat && i.tmStatusCat!==i.statusCat;
+    // TM '준비중'은 Jira 카테고리상 In Progress지만 실제로는 시작 전 단계 → To Do로 간주해 비교
+    const tmCat = (i.tmStatus==="준비중") ? "To Do" : i.tmStatusCat;
+    // 상태 싱크는 TM 담당자 == 우리 티켓 담당자일 때만 체크 (오너가 다르면 상태가 달라도 정상)
+    const sameOwner = i.tmAssignee && i.assignee && i.tmAssignee===i.assignee;
+    const mismatch = sameOwner && tmCat && i.statusCat && tmCat!==i.statusCat;
     const overdue  = i.due && i.due<ts && i.statusCat==="To Do";
     const noeta    = !i.tmDue;   // TM 티켓에 ETA(due) 없음
-    // suggest 단계를 벗어난(준비중 이상 = In Progress) TM인데 Health Check 또는 분기 KR 달성 미입력
-    // Backlog·SUGGESTED(To Do)·HOLD·Done 은 대상 아님
-    const beyond   = i.tmStatusCat==="In Progress" && !/hold/i.test(i.tmStatus||"");
-    const healthck = beyond && (i.tmHealth===false || i.tmKr===false);
-    if(mismatch||overdue||noeta||healthck) rows.push({i,mismatch,overdue,noeta,healthck});
+    // 실제 착수한(기획중 이상) TM인데 Health Check 미입력
+    // (위클리 문서 연동 항목은 Health Check 이므로 그것만 기준으로 함. 분기 KR 달성은 제외)
+    // Backlog·SUGGESTED·'준비중'(시작 전)·HOLD·Done 은 대상 아님
+    const beyond   = tmCat==="In Progress" && !/hold/i.test(i.tmStatus||"");
+    const healthck = beyond && i.tmHealth===false;
+    // TM 티켓과 우리 Epic의 시작/종료일이 다름 (양쪽 값이 있는데 불일치)
+    const dtdiff   = (i.tmStart && i.start && i.tmStart!==i.start) || (i.tmDue && i.due && i.tmDue!==i.due);
+    if(mismatch||overdue||noeta||healthck||dtdiff) rows.push({i,mismatch,overdue,noeta,healthck,dtdiff});
   }
   let body;
   if(!rows.length){
@@ -304,13 +430,13 @@ function renderSyncCheck(){
       <span class="sc-assn">담당자</span>
       <span class="sc-due">마감일</span>
     </div>`;
-    body=colhead+rows.map(({i,mismatch,overdue,noeta,healthck})=>`<div class="sc-row">
+    body=colhead+rows.map(({i,mismatch,overdue,noeta,healthck,dtdiff})=>`<div class="sc-row">
       <div class="sc-left">
         <div class="sc-sum" title="${esc(i.summary)}">${esc(i.summary)}</div>
         <div class="sc-keys">
           <a class="kb tm" target="_blank" href="${link(i.tm)}">${esc(i.tm)}</a>
           <a class="kb" target="_blank" href="${link(i.key)}">${esc(i.key)}</a>
-          ${mismatch?'<span class="scf mis">상태 불일치</span>':''}${overdue?'<span class="scf over">기한초과·미착수</span>':''}${noeta?'<span class="scf eta">ETA 체크</span>':''}${healthck?'<span class="scf hc" title="Health Check 또는 분기 KR 달성 미입력">헬스체크 필요</span>':''}
+          ${mismatch?'<span class="scf mis">상태 불일치</span>':''}${overdue?'<span class="scf over">기한초과·미착수</span>':''}${noeta?'<span class="scf eta">ETA 체크</span>':''}${healthck?'<span class="scf hc" title="Health Check 또는 분기 KR 달성 미입력">헬스체크 필요</span>':''}${dtdiff?`<span class="scf diff" title="TM 시작(${i.tmStart||'—'})/종료(${i.tmDue||'—'}) vs Epic 시작(${i.start||'—'})/종료(${i.due||'—'})">시작/종료일 다름</span>`:''}
         </div>
       </div>
       <div class="sc-pair">
@@ -379,6 +505,15 @@ function renderList(){
   }
   list.innerHTML=html||`<div class="empty">해당 트랙에 과제가 없어요</div>`;
 }
+function todayStr(){const n=new Date();return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;}
+/* 우리 스페이스(Epic/Task) 자체 상태·일정 기준 일정 이상 경고 아이콘 */
+function warnIcon(i){
+  const t=todayStr(), inProg=i.statusCat==="In Progress", done=i.statusCat==="Done", m=[];
+  if(i.start && i.start<t && !inProg && !done) m.push(`시작일(${i.start})이 지났는데 진행중이 아니에요`);
+  if(i.due   && i.due<t   && !done)   m.push(`완료일(${i.due})이 지났는데 완료되지 않았어요`);
+  if(i.start && i.start>t && inProg)  m.push(`시작일(${i.start}) 전인데 이미 진행중이에요`);
+  return m.length?`<span class="wflag" title="${esc(m.join(" · "))}">!</span>`:"";
+}
 function card(root,kids,items){
   const isCont=root.type==="Epic"||root.type==="Initiative", open=openSet.has(root.key)?"open":"";
   const tm=root.tm?`<a class="kb tm" target="_blank" onclick="event.stopPropagation()" href="${link(root.tm)}">${esc(root.tm)}</a>`:"";
@@ -389,14 +524,14 @@ function card(root,kids,items){
   return `<div class="card ${open}" id="card-${root.key}" ${dnd}>
     <div class="chead" onclick="toggle('${root.key}')">
       ${grip}<span class="chev ${kids.length?'':'leaf'}">▶</span>${tm}
-      <a class="kb" target="_blank" onclick="event.stopPropagation()" href="${link(root.key)}">${esc(root.key)}</a>
+      <a class="kb" target="_blank" onclick="event.stopPropagation()" href="${link(root.key)}">${esc(root.key)}</a>${warnIcon(root)}
       <span class="ttl">${esc(root.summary)}<span class="ty">${esc(root.type)}</span></span>
       ${dateInputs(root)}${assnHtml(root)}${stSelHtml(root)}${add}
     </div>${kids.length?`<div class="cbody">${body}</div>`:""}</div>`;
 }
 function crow(i,gr){
   return `<div class="crow ${gr?'gr':''}"><span class="tree">└</span>
-    <a class="kb" target="_blank" href="${link(i.key)}">${esc(i.key)}</a>
+    <a class="kb" target="_blank" href="${link(i.key)}">${esc(i.key)}</a>${warnIcon(i)}
     <span class="ct">${esc(i.summary)}<span class="ty">${esc(i.type)}</span></span>
     ${dateInputs(i)}${assnHtml(i)}${stSelHtml(i)}<span style="width:30px;flex:none"></span></div>`;
 }
@@ -434,9 +569,12 @@ function todayT(){const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(
 const BH=28,BG=6,PAD=7;
 function renderTimeline(){
   const el=document.getElementById("timeline");
-  const epics=DATA.items.filter(i=>(i.type==="Epic"||i.type==="Initiative")&&matchPerson(i));
+  // Epic/Initiative + KTLO Epic(663) 직속 Task (구조 개편으로 KTLO 항목이 Task가 됨)
+  // HOLD 제외: 자체 상태 또는 연결 TM 상태가 HOLD/보류면 타임라인에서 숨김
+  const epics=DATA.items.filter(i=>((i.type==="Epic"||i.type==="Initiative")||(i.track==="ktlo"&&i.parent==="CBPPSP-663"))
+    &&!/hold|보류/i.test(i.status||"")&&!/hold|보류/i.test(i.tmStatus||"")&&matchPerson(i));
   const dated=epics.filter(i=>i.start||i.due), undated=epics.length-dated.length;
-  if(!dated.length){ el.innerHTML=`<div class="tlbar">타임라인 (Epic 기준) · <span class="warn">일정 있는 Epic 없음 (미정 ${undated})</span> — 아래 리스트에서 Epic에 시작/종료일을 넣으면 여기에 표시돼요</div>`; return; }
+  if(!dated.length){ el.innerHTML=`<div class="tlbar">타임라인 (Epic·KTLO 기준) · <span class="warn">일정 있는 항목 없음 (미정 ${undated})</span> — 아래 리스트에서 시작/종료일을 넣으면 여기에 표시돼요</div>`; return; }
 
   let lo=Infinity,hi=-Infinity;
   for(const i of dated){ if(i.start){const t=d2t(i.start);lo=Math.min(lo,t);hi=Math.max(hi,t);} if(i.due){const t=d2t(i.due);lo=Math.min(lo,t);hi=Math.max(hi,t);} }
@@ -508,7 +646,9 @@ async function doPublish(){
     if(d.error)throw new Error(d.error);
     const dd=await fetch("data.json?t="+Date.now()).then(x=>x.json());DATA=dd;
     document.getElementById("updated").textContent=DATA.updatedAt;refreshCounts();renderStats();render();
-    toast(d.message||"완료", d.ok===false);
+    let copied=false;
+    if(d.url){ try{ await navigator.clipboard.writeText(d.url); copied=true; }catch(e){} }
+    toast((d.message||"완료")+(copied?" · 링크 복사됨 📋":""), d.ok===false);
   }catch(e){toast("반영 실패: "+e.message,true);}
   b.classList.remove("busy");b.innerHTML="🔗 공유 링크 반영";
 }
